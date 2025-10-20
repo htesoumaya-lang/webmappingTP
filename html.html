@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Voici ma carte</title>
+
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+		}
+		#map {
+			height: 400px;
+			width: 600px;
+			max-width: 100%;
+			max-height: 100%;
+		}
+	</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<script>
+	const map = L.map('map').setView([33.9767, -6.8667], 17);
+
+	L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		maxZoom: 19,
+		attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+	}).addTo(map);
+
+	const marker1 = L.marker([33.976702789826085, -6.866771410672461])
+		.addTo(map)
+		.bindPopup('<b>Hello world!</b><br />IAV.');
+	const marker2 = L.marker([33.975581153150536, -6.865303484381686])
+		.addTo(map)
+		.bindPopup('<b>Hello world!</b><br />Pole dégital.');
+	const marker3 = L.marker([33.977133694153984, -6.866258350762171])
+		.addTo(map)
+		.bindPopup('<b>Hello world!</b><br />Pole dégital.');
+
+	const circle = L.circle([33.976702789826085, -6.866771410672461], {
+		color: 'green',
+		fillColor: '#f03',
+		fillOpacity: 0.5,
+		radius: 50
+	}).addTo(map).bindPopup('Institut Agronomique et Vétérinaire Hassan II.');
+
+	// ✅ Premier polygone
+	const polygon1 = L.polygon([
+		[33.979482, -6.863902],
+		[33.979642, -6.863768],
+		[33.979520, -6.863558],
+		[33.979364, -6.863687]
+	]).addTo(map).bindPopup('Agro1.');
+
+	// ✅ Deuxième polygone
+	const polygon2 = L.polygon([
+		[33.979436, -6.863523],
+		[33.979593, -6.863392],
+		[33.979372, -6.863016],
+		[33.979214, -6.863151]
+	]).addTo(map).bindPopup('Agro0.');
+
+	// ✅ TROISIEME polygone
+	const polygon3 = L.polygon([
+		[33.979582, -6.862898],
+		[33.979688, -6.863084],
+		[33.979717, -6.863067],
+		[33.979828, -6.863263],
+		[33.979884, -6.863215],
+		[33.979966, -6.863341],
+		[33.980146, -6.863183],
+		[33.980006, -6.862944],
+		[33.980300, -6.862687],
+		[33.980242, -6.862587],
+		[33.979897, -6.862880],
+		[33.979793, -6.862721]
+		
+	]).addTo(map).bindPopup('salle tp et td.');
+
+	// ✅ 4eme polygone
+	const polygon4 = L.polygon([
+		[33.979105, -6.863918],
+		[33.979266, -6.863789],
+		[33.979388, -6.864004],
+		[33.979232, -6.864143]
+	]).addTo(map).bindPopup('Agro 3.');
+
+	// ✅ 5eme polygone
+	const polygon5 = L.polygon([
+		[33.979074, -6.863840],
+		[33.978912, -6.863971],
+		[33.978783, -6.863765],
+		[33.978939, -6.863625]
+	]).addTo(map).bindPopup('Agro4.');
+
+	// ✅ 6eme polygone
+	const polygon6 = L.polygon([
+		[33.979137, -6.864256],
+		[33.979014, -6.864025],
+		[33.978852, -6.864156],
+		[33.978968, -6.864384]
+	]).addTo(map).bindPopup('Amphi 5éme veto.');
+
+	// ✅ 7eme polygone
+	const polygon7 = L.polygon([
+		[33.980356, -6.862695],
+		[33.980409, -6.862636],
+		[33.980380, -6.862593],
+		[33.980326, -6.862652]
+	]).addTo(map).bindPopup('Service de paiment.');
+
+	// ✅ 1er polyline
+	const polyline1 = L.polyline([
+		[33.97186173199767, -6.868075064953763],
+		[33.97277746321254, -6.8672029752099935]
+	]).addTo(map).bindPopup('route.');
+
+	// ✅ 2er polyline
+	const polyline2 = L.polyline([
+		[33.97277746321254, -6.8672029752099935],
+		[33.97283088859636, -6.867171740282716]
+	]).addTo(map).bindPopup('route.');
+
+	const popup = L.popup();
+
+	function onMapClick(e) {
+		popup
+			.setLatLng(e.latlng)
+			.setContent(`Vous avez cliqué ici : ${e.latlng.toString()}`)
+			.openOn(map);
+	}
+
+	map.on('click', onMapClick);
+</script>
+
+</body>
+</html>
+
